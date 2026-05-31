@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+  <h2>Welcome, {{ current_user.full_name }} 👋</h2>
+
+  {% if application %}
+    <div class="status-card">
+      <h3>Scholarship Status: 
+        <span class="status-badge {{ application.status|lower }}">{{ application.status }}</span>
+      </h3>
+
+      {% if application.status == 'Approved' %}
+        <p><strong>You are now a sponsored student!</strong></p>
+        <a href="{{ url_for('submit_progress') }}" class="btn-primary">
+          📤 Submit Term Progress & Fees
+        </a>
+      {% endif %}
+    </div>
+  {% else %}
+    <p>No application found yet.</p>
+    <a href="{{ url_for('apply') }}" class="btn-primary">Submit Application</a>
+  {% endif %}
+
+  <br><br>
+  <a href="{{ url_for('student_logout') }}">Logout</a>
+</div>
+{% endblock %}

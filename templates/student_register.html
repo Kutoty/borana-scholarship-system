@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container" style="max-width: 500px; margin: 60px auto;">
+  <h2 style="text-align:center;">Student Registration</h2>
+  
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for message in messages %}
+        <p style="color:green; text-align:center;">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST">
+    <input type="text" name="full_name" placeholder="Full Name" required><br><br>
+    <input type="email" name="email" placeholder="Email Address" required><br><br>
+    <input type="tel" name="phone" placeholder="Phone Number" required><br><br>
+    <input type="text" name="school" placeholder="School Name" required><br><br>
+    <input type="number" name="kcpe_score" placeholder="KCPE Score" required><br><br>
+    <input type="password" name="password" placeholder="Create Password" required><br><br>
+    <button type="submit" style="width:100%; padding:14px; background:#8d5524; color:white;">Register</button>
+  </form>
+  
+  <p style="text-align:center; margin-top:20px;">
+    Already have an account? <a href="/student/login">Login here</a>
+  </p>
+</div>
+{% endblock %}

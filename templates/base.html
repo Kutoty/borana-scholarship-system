@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borana Scholarship System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="{{ url_for('home') }}" class="logo">Borana Scholarship</a>
+      
+      <div class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        
+        {% if current_user.is_authenticated %}
+          
+          {% if current_user.role == 'admin' or current_user.username == 'admin' %}
+            <!-- Admin Navigation -->
+            <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+            <a href="{{ url_for('apply') }}">New Application</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+            
+          {% else %}
+            <!-- Student Navigation -->
+            <a href="{{ url_for('student_dashboard') }}">My Dashboard</a>
+            <a href="{{ url_for('apply') }}">Apply Now</a>
+            <a href="{{ url_for('student_logout') }}">Logout</a>
+          {% endif %}
+          
+        {% else %}
+          <!-- Not logged in -->
+          <a href="{{ url_for('student_register') }}">Student Register</a>
+          <a href="/login">Admin Login</a>
+          <a href="/student/login">Student Login</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for message in messages %}
+        <p style="background:#d4edda; color:#155724; padding:12px; text-align:center; margin:0;">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  
+  {% block content %}{% endblock %}
+  <!-- Footer -->
+  <footer style="background:#3a2f2f; color:white; text-align:center; padding:30px 20px; margin-top:50px;">
+    <p><strong>Borana Education Support Programme</strong></p>
+    <p>Borana Conservancy • Laikipia, Kenya</p>
+    <p>Empowering pastoralist communities through education since 2009</p>
+    <small>&copy; 2026 Borana Scholarship Management System</small>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+  <h2>Progress History - {{ student.full_name }}</h2>
+  <p><strong>KCPE:</strong> {{ student.kcpe_score }} | School: {{ student.school }}</p>
+
+  <a href="{{ url_for('admin_dashboard') }}">← Back to Dashboard</a>
+
+  {% if reports %}
+    <table class="data-table" style="margin-top:20px;">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Term / Year</th>
+          <th>Level</th>
+          <th>Fees Paid</th>
+          <th>Balance</th>
+          <th>Results / Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for report in reports %}
+        <tr>
+          <td>{{ report.submission_date.strftime('%d %b %Y') }}</td>
+          <td>{{ report.term }}</td>
+          <td>{{ report.education_level }}</td>
+          <td>KSh {{ report.fees_paid }}</td>
+          <td>KSh {{ report.fees_due }}</td>
+          <td>{{ report.result_slip|truncate(80) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No progress reports submitted yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

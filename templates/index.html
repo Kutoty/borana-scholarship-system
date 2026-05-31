@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="text-align: center; padding: 80px 20px 60px; background: #f8f1e9;">
+  <h1 style="font-size: 2.8rem; color: #5c3311; margin-bottom: 15px;">Borana Scholarship Management System</h1>
+  <p style="font-size: 1.3rem; max-width: 750px; margin: 0 auto 40px; line-height: 1.5;">
+    Modernizing education support for talented students in the Borana Conservancy community.
+  </p>
+
+  <div style="margin: 30px 0 60px;">
+    <a href="{{ url_for('student_register') }}" class="btn-primary">Register as Student</a>
+    <a href="/student/login" class="btn-primary" style="background:#5c3311;">Student Login</a>
+    <a href="/login" class="btn-primary" style="background:#8d5524;">Admin Login</a>
+  </div>
+</div>
+
+<!-- Features Section -->
+<div class="features">
+  <div class="feature-card">
+    <h3>👨‍🎓 For Students</h3>
+    <p>Apply online • Track status • Get real-time updates</p>
+  </div>
+  <div class="feature-card">
+    <h3>🏫 For Schools</h3>
+    <p>Nominate top KCPE students • Submit reports easily</p>
+  </div>
+  <div class="feature-card">
+    <h3>🛡️ For Admin</h3>
+    <p>Manage applications • Approve/Reject • Generate reports</p>
+  </div>
+</div>
+{% endblock %}

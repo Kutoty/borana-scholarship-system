@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+  <h2>Admin Dashboard - Borana Education Support Programme</h2>
+  <p><strong>Welcome back, Admin</strong></p>
+
+  <!-- Reports Summary -->
+  <div class="reports">
+    <div class="report-card">
+      <h3>Total Applications</h3>
+      <h2>{{ students|length }}</h2>
+    </div>
+    <div class="report-card">
+      <h3>Approved</h3>
+      <h2 style="color:#28a745;">{{ students|selectattr('status','equalto','Approved')|list|length }}</h2>
+    </div>
+    <div class="report-card">
+      <h3>Pending</h3>
+      <h2 style="color:#ffc107;">{{ students|selectattr('status','equalto','Pending')|list|length }}</h2>
+    </div>
+    <div class="report-card">
+      <h3>Rejected</h3>
+      <h2 style="color:#dc3545;">{{ students|selectattr('status','equalto','Rejected')|list|length }}</h2>
+    </div>
+  </div>
+
+  <div style="margin: 25px 0;">
+    <a href="{{ url_for('apply') }}" class="btn-primary">+ New Application</a>
+    <a href="{{ url_for('logout') }}" class="btn-secondary">Logout</a>
+  </div>
+
+  <h3>All Applications</h3>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>KCPE Score</th>
+        <th>School</th>
+        <th>Phone</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for student in students %}
+      <tr>
+        <td>{{ student.full_name }}</td>
+        <td><strong>{{ student.kcpe_score }}</strong></td>
+        <td>{{ student.school }}</td>
+        <td>{{ student.phone or 'N/A' }}</td>
+        <td>
+          <span class="status-badge {{ student.status|lower }}">
+            {{ student.status }}
+          </span>
+        </td>
+        <td>{{ student.application_date.strftime('%d %b %Y') }}</td>
+        <td>
+          <a href="{{ url_for('approve_student', student_id=student.id) }}" class="btn-small approve">✅ Approve</a>
+          <a href="{{ url_for('reject_student', student_id=student.id) }}" class="btn-small reject">❌ Reject</a>
+          <a href="{{ url_for('view_progress', student_id=student.id) }}" 
+   style="background:#17a2b8; color:white; padding:8px 14px; text-decoration:none; border-radius:4px; margin-right:5px;">
+   📊 View Progress
+</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

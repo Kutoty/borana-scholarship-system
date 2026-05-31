@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container" style="max-width: 600px; margin: 60px auto;">
+  <h2>Submit Your Scholarship Application</h2>
+  <p><strong>Applicant:</strong> {{ current_user.full_name }}</p>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for message in messages %}
+        <p style="color:green; text-align:center;">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST">
+    <input type="number" name="kcpe_score" placeholder="Your KCPE Score" required><br><br>
+    <input type="text" name="school" placeholder="School Name" required><br><br>
+    <input type="tel" name="phone" placeholder="Phone Number" required><br><br>
+    
+    <button type="submit" style="width:100%; padding:14px; background:#8d5524; color:white; font-size:1.1rem;">
+      Submit Application
+    </button>
+  </form>
+
+  <p style="text-align:center; margin-top:20px;">
+    <a href="{{ url_for('student_dashboard') }}">← Back to Dashboard</a>
+  </p>
+</div>
+{% endblock %}
